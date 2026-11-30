@@ -1,8 +1,8 @@
-/* Estilos del asistente ALIA (v1). Diseño de la propuesta de Juan Miranda con la paleta de las apps de
+/* Estilos del asistente ALIA (v2). Diseño de la propuesta de Juan Miranda con la paleta de las apps de
    Android y Windows: fondo #121212, superficies #1e1e1e y #2a2a2a, borde #3a3a3a y azul #38bdf8 (el del logo).
    Pensado para baja visión: Atkinson Hyperlegible, texto grande, contraste alto y foco siempre visible.
    Oscuro por defecto, como las apps; "Claro" y "Contraste alto" se eligen en Ajustes de lectura.
-   El nombre lleva versión (v1): al cambiarlo, se renombra y se actualizan los enlaces. */
+   El nombre lleva versión (v2): al cambiarlo, se renombra y se actualizan los enlaces. */
 
 @font-face {
   font-family: "Atkinson Hyperlegible";
@@ -645,6 +645,7 @@ main > .contenedor > h1 + p { margin: 0 auto 1rem; text-align: center; color: va
 .mensaje + .mensaje { margin-top: 0; }
 .mensaje::before {
   content: "IA";
+  content: "IA" / "";
   grid-row: 1 / span 3;
   display: grid;
   place-items: center;
@@ -660,10 +661,10 @@ main > .contenedor > h1 + p { margin: 0 auto 1rem; text-align: center; color: va
 .mensaje p:not(.quien) { grid-column: 2; padding: 0.65rem 1rem; border-radius: 12px; background: var(--burbuja); }
 .mensaje .nota { margin-top: 0.4rem !important; font-size: 0.95rem; background: none !important; padding: 0 1rem !important; color: var(--tinta-suave); }
 .mensaje-persona { align-self: flex-end; grid-template-columns: minmax(0, 1fr) 2rem; }
-.mensaje-persona::before { content: "Tú"; grid-column: 2; background: var(--tinta); color: var(--papel); }
+.mensaje-persona::before { content: "Tú"; content: "Tú" / ""; grid-column: 2; background: var(--tinta); color: var(--papel); }
 .mensaje-persona p:not(.quien) { grid-column: 1; grid-row: 1; background: var(--burbuja-persona); }
 .mensaje-asistente { background: none; }
-.mensaje-error::before { content: "!"; background: var(--error); color: var(--papel); }
+.mensaje-error::before { content: "!"; content: "!" / ""; background: var(--error); color: var(--papel); }
 .mensaje-error p:not(.quien) { border: 1px solid var(--error); background: transparent; }
 :root[data-contraste="alto"] .mensaje p:not(.quien) { border: 1px solid var(--tinta); }
 
