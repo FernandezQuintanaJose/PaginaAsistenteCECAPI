@@ -22,6 +22,14 @@ for (const esquema of ["light", "dark", "alto", "oscuro-manual", "claro-manual",
   const contexto = await navegador.newContext({ bypassCSP: true, colorScheme: esquema === "dark" || esquema === "claro-manual" ? "dark" : "light", viewport: { width: 375, height: 800 } });
   // El servidor real no se toca en las pruebas: la página lo "despierta" al abrir.
   await contexto.route("https://*.onrender.com/**", (r) => r.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json: {} }));
+  // GitHub tampoco se consulta: la página de descargas pregunta por la última versión publicada. Se simula una versión.
+  await contexto.route("https://api.github.com/**", (r) => {
+    const android = r.request().url().includes("EstadiasAppMobil");
+    const repo = android ? "EstadiasAppMobil" : "WindowsCECAPI";
+    const archivo = android ? "ALIA-v1.0.0.apk" : "ALIA-1.0.0.exe";
+    return r.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json: { tag_name: "v1.0.0", assets: [
+      { name: archivo, size: 5242880, digest: "sha256:" + "a".repeat(64), browser_download_url: `https://github.com/FernandezQuintanaJose/${repo}/releases/download/v1.0.0/${archivo}` }] } });
+  });
   if (esquema === "texto-grande") await contexto.addInitScript(() => localStorage.setItem("cecapi.escala", "2"));
   if (esquema === "alto") await contexto.addInitScript(() => localStorage.setItem("cecapi.contraste", "alto"));
   if (esquema === "oscuro-manual") await contexto.addInitScript(() => localStorage.setItem("cecapi.tema", "oscuro"));
