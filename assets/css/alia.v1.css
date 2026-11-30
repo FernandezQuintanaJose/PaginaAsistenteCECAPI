@@ -1,0 +1,707 @@
+/* Estilos del asistente ALIA (v1). Diseño de la propuesta de Juan Miranda con la paleta de las apps de
+   Android y Windows: fondo #121212, superficies #1e1e1e y #2a2a2a, borde #3a3a3a y azul #38bdf8 (el del logo).
+   Pensado para baja visión: Atkinson Hyperlegible, texto grande, contraste alto y foco siempre visible.
+   Oscuro por defecto, como las apps; "Claro" y "Contraste alto" se eligen en Ajustes de lectura.
+   El nombre lleva versión (v1): al cambiarlo, se renombra y se actualizan los enlaces. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fuentes/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fuentes/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fuentes/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --escala: 1;
+  --papel: #121212;
+  --tinta: #ffffff;
+  --tinta-suave: #c7c7c7;
+  --suave: #1e1e1e;
+  --linea: #7a7a7a;
+  --borde: #3a3a3a;
+  --borde-boton: rgba(255, 255, 255, 0.22);
+  --borde-campo: #7a7a7a;
+  --velo: rgba(255, 255, 255, 0.06);
+  --vidrio: #1e1e1e;
+  --campo: #2a2a2a;
+  --burbuja: #2a2a2a;
+  --burbuja-persona: #14374a;
+  --acento: #38bdf8;
+  --acento-2: #38bdf8;
+  --sobre-acento: #08222f;
+  --resalte: rgba(56, 189, 248, 0.16);
+  --sombra-acento: rgba(56, 189, 248, 0.18);
+  --brillo: rgba(56, 189, 248, 0.14);
+  --foco: #7dd3fc;
+  --error: #ffb4a8;
+  --franja-1: #1e1e1e;
+  --franja-2: #2a2a2a;
+  --sobre-franja: #ffffff;
+  --ancho: 68ch;
+  --pagina: 60rem;
+  color-scheme: dark;
+}
+
+/* Claro, elegido por la persona: mismos turquesas, más oscuros para leerse sobre blanco. */
+:root[data-tema="claro"] {
+  --papel: #f3f7f9;
+  --tinta: #13232b;
+  --tinta-suave: #3c5260;
+  --suave: #e2ecf0;
+  --linea: #5b7180;
+  --borde: #b7cbd3;
+  --borde-boton: #8ea3ae;
+  --borde-campo: #5b7180;
+  --velo: #ffffff;
+  --vidrio: #ffffff;
+  --campo: #ffffff;
+  --burbuja: #e2ecf0;
+  --burbuja-persona: #d3e6f3;
+  --acento: #05658f;
+  --acento-2: #05658f;
+  --sobre-acento: #ffffff;
+  --resalte: #d6effc;
+  --sombra-acento: rgba(5, 101, 143, 0.15);
+  --brillo: rgba(56, 189, 248, 0.18);
+  --foco: #05658f;
+  --error: #9b1c1c;
+  color-scheme: light;
+}
+
+/* Contraste máximo, elegido por la persona. Gana sobre el tema. */
+:root[data-contraste="alto"] {
+  --papel: #000000;
+  --tinta: #ffffff;
+  --tinta-suave: #ffffff;
+  --suave: #000000;
+  --linea: #ffffff;
+  --borde: #ffffff;
+  --borde-boton: #ffffff;
+  --borde-campo: #ffffff;
+  --velo: #000000;
+  --vidrio: #000000;
+  --campo: #000000;
+  --burbuja: #000000;
+  --burbuja-persona: #000000;
+  --acento: #ffe14d;
+  --acento-2: #ffe14d;
+  --sobre-acento: #000000;
+  --resalte: #ffe14d;
+  --sombra-acento: transparent;
+  --brillo: transparent;
+  --foco: #ffe14d;
+  --error: #ff9c9c;
+  --franja-1: #000000;
+  --franja-2: #000000;
+  --sobre-franja: #ffffff;
+  color-scheme: dark;
+}
+:root[data-contraste="alto"] .resalte-texto,
+:root[data-contraste="alto"] .leyendo,
+:root[data-contraste="alto"] button[aria-pressed="true"] { color: #000000; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: calc(100% * var(--escala));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 2rem 0 0.75rem; }
+h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); margin-top: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.375rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+/* Líneas de lectura cómodas aunque la página sea ancha. */
+main p, main li, main dd { max-width: var(--ancho); }
+li + li { margin-top: 0.4rem; }
+
+a { color: var(--acento); text-decoration-thickness: 0.1em; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.2em; }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.salto {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 700;
+}
+.salto:focus { top: 1rem; }
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.contenedor {
+  max-width: calc(var(--pagina) + 2rem);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* --- Encabezado --- */
+.cabecera { border-bottom: 1px solid var(--linea); }
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.marca {
+  order: 1;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--tinta);
+  text-decoration: none;
+}
+.boton-ajustes { order: 2; margin-left: auto; gap: 0.5rem; }
+.boton-ajustes::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.1rem);
+}
+.boton-ajustes[aria-expanded="true"]::after { transform: rotate(225deg); }
+.boton-ajustes[aria-expanded="true"] { background: var(--suave); }
+.boton-ajustes[hidden] { display: none; }
+.navegacion { order: 3; flex: 1 1 100%; }
+.navegacion ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navegacion li + li { margin-top: 0; }
+.navegacion a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 0.2em; }
+
+/* Tablet y computadora: nombre, enlaces y ajustes en una sola fila. */
+@media (min-width: 48rem) {
+  .navegacion { order: 2; flex: 1 1 auto; }
+  .navegacion ul { column-gap: 1rem; }
+  /* margin-left: auto: si los enlaces no caben, el botón baja a la derecha y no debajo del nombre. */
+  .boton-ajustes { order: 3; margin-left: auto; }
+}
+
+/* --- Panel de ajustes de lectura: empuja el contenido, no lo tapa --- */
+.panel-ajustes {
+  background: var(--suave);
+  border-bottom: 1px solid var(--linea);
+}
+.panel-ajustes[hidden] { display: none; }
+.panel-ajustes .contenedor {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+@media (min-width: 40rem) {
+  .panel-ajustes .contenedor { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+}
+.panel-ajustes .rotulo { font-weight: 700; font-size: 1rem; margin: 0 0 0.35rem; }
+.panel-ajustes .grupo { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.panel-ajustes .grupo button { flex: 1 1 auto; justify-content: center; }
+
+/* Controles de la lectura en voz alta: quedan a la vista mientras se lee. */
+.barra-lectura {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--papel);
+  border-bottom: 1px solid var(--linea);
+}
+.barra-lectura[hidden] { display: none; }
+.barra-lectura .contenedor { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+/* --- Botones: sobrios; solo el principal lleva relleno --- */
+button, .boton {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 0.5rem;
+  background: var(--papel);
+  color: var(--tinta);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+button:hover, .boton:hover { background: var(--suave); }
+button[aria-pressed="true"] { background: var(--resalte); border-color: var(--acento); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.boton-principal {
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-color: var(--acento);
+}
+.boton-principal:hover { background: var(--acento); filter: brightness(1.12); }
+.boton-texto {
+  border-color: transparent;
+  background: transparent;
+  color: var(--acento);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.boton-texto:hover { background: var(--suave); }
+
+/* Lectura en voz alta: el bloque que se está leyendo. */
+.leyendo {
+  background: var(--resalte);
+  outline: 3px solid var(--resalte);
+}
+
+/* --- Franja de celdas braille: el único adorno del sitio --- */
+.franja {
+  background: linear-gradient(135deg, var(--franja-1), var(--franja-2));
+  color: var(--sobre-franja);
+  padding: 2.5rem 0 2.75rem;
+}
+.franja h1 { margin: 1.25rem 0 0.75rem; max-width: 22ch; }
+.franja p { font-size: 1.375rem; margin: 0; max-width: 40ch; }
+.franja .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.franja .boton { border-color: var(--sobre-franja); background: transparent; color: var(--sobre-franja); }
+.franja .boton:hover { background: rgba(255, 255, 255, 0.14); }
+.franja .boton-principal { background: var(--sobre-franja); color: var(--franja-1); }
+.franja .boton-principal:hover { background: var(--sobre-franja); filter: brightness(0.92); }
+:root[data-contraste="alto"] .franja .boton:hover { background: rgba(0, 0, 0, 0.12); }
+.braille { display: block; height: clamp(3.5rem, 2.5rem + 3vw, 4.75rem); width: auto; max-width: 100%; }
+.braille circle { fill: var(--sobre-franja); animation: aparece 0.6s ease-out both; }
+.braille circle.vacio { fill: none; stroke: var(--sobre-franja); stroke-width: 1; opacity: 0.5; }
+.braille circle:nth-child(3n+1) { animation-delay: 0.05s; }
+.braille circle:nth-child(3n+2) { animation-delay: 0.2s; }
+.braille circle:nth-child(3n) { animation-delay: 0.35s; }
+@keyframes aparece { from { opacity: 0; transform: scale(0.6); } }
+
+/* Tarjetas con lo esencial, justo debajo de la franja */
+.hechos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.hechos li { margin: 0; max-width: none; padding: 1rem 1.1rem; background: var(--suave); border: 1px solid var(--linea); border-radius: 0.75rem; }
+.hechos strong { display: block; font-size: 1.375rem; color: var(--acento); }
+@media (min-width: 40rem) { .hechos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+main { padding-bottom: 3rem; }
+main > .contenedor > section { margin-top: 3rem; }
+
+.pendiente {
+  border-left: 4px solid var(--acento);
+  padding: 0.4rem 0.85rem;
+  font-size: 1.05rem;
+  background: var(--suave);
+}
+
+dl.datos { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; }
+dl.datos dt { font-weight: 700; }
+dl.datos dd { margin: 0; }
+@media (max-width: 30rem) {
+  dl.datos { grid-template-columns: 1fr; gap: 0.1rem; }
+  dl.datos dd { margin-bottom: 0.75rem; }
+}
+
+.pie {
+  border-top: 1px solid var(--linea);
+  padding: 1.5rem 0 2rem;
+  font-size: 1.05rem;
+}
+.pie ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.pie li + li { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* --- Servicios --- */
+.destacado {
+  border-left: 6px solid var(--acento);
+  background: var(--suave);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.lista-servicios {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.lista-servicios li { margin: 0; max-width: none; padding: 0.6rem 0.75rem; border: 1px solid var(--linea); border-radius: 0.5rem; font-weight: 700; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .lista-servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- Collage de fotos (los huecos se reemplazan cuando haya fotos) --- */
+.collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 1rem 0; }
+@media (min-width: 40rem) {
+  .collage { grid-template-columns: repeat(3, 1fr); }
+  .collage > :first-child { grid-column: span 2; grid-row: span 2; }
+}
+.collage figure { margin: 0; }
+.collage img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; background: var(--suave); }
+.collage figcaption { font-size: 1rem; margin-top: 0.25rem; max-width: var(--ancho); }
+.hueco { aspect-ratio: 4 / 3; border: 2px dashed var(--linea); border-radius: 0.5rem; background: var(--suave); }
+
+/* --- Piezas del asistente --- */
+
+/* Los estilos de botones y bloques no deben anular el atributo hidden. */
+[hidden] { display: none !important; }
+
+.panel {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 0.6rem;
+}
+.panel h2 { margin-top: 0; }
+
+.estado {
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--acento);
+  background: var(--suave);
+  font-weight: 700;
+}
+
+.botonera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.lector-politica { margin-top: 1rem; }
+.progreso { font-weight: 700; margin-bottom: 0.5rem; }
+.parte {
+  padding: 1rem 1.25rem;
+  background: var(--suave);
+  border-radius: 0.5rem;
+  min-height: 8rem;
+}
+.parte h3 { margin-top: 0; }
+.parte p:last-child { margin-bottom: 0; }
+
+/* Decisión: sin marco; la casilla, el botón principal y dos opciones discretas. */
+.decision {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--linea);
+}
+.decision h3 { margin: 0 0 0.75rem; }
+.casilla { display: flex; align-items: flex-start; gap: 0.75rem; }
+.casilla input { width: 1.75rem; height: 1.75rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--acento); }
+
+.ayuda { font-size: 1.05rem; }
+
+.mensajes {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.mensaje {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border-left: 4px solid var(--linea);
+}
+.mensaje + .mensaje { margin-top: 0.75rem; }
+.mensaje p { margin: 0; }
+.mensaje .quien { font-weight: 700; }
+.mensaje-asistente { background: var(--suave); border-left-color: var(--acento); }
+.mensaje-error { border-left-color: var(--error); }
+.mensaje-error .quien { color: var(--error); }
+.nota { margin-top: 0.4rem !important; font-style: italic; }
+
+.formulario { margin-top: 1.5rem; }
+.formulario label { display: block; font-weight: 700; }
+textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 0.5rem;
+  background: var(--papel);
+  color: var(--tinta);
+  resize: vertical;
+}
+textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+.error { color: var(--error); font-weight: 700; margin: 0.4rem 0 0; }
+button[aria-disabled="true"] { opacity: 0.55; cursor: progress; }
+
+/* Descargas */
+.descarga { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--linea); }
+.suma { font-family: Consolas, "Courier New", monospace; font-size: 0.95rem; word-break: break-all; }
+
+main > .contenedor > h1 { margin-top: 2rem; }
+
+/* Los mensajes usan todo el ancho; los párrafos de lectura siguen limitados. */
+.mensajes .mensaje { max-width: none; }
+.mensaje p { max-width: var(--ancho); }
+.formulario .botonera button { flex: 0 1 auto; }
+@media (max-width: 30rem) {
+  .formulario .botonera { flex-direction: column; align-items: stretch; }
+  .formulario .botonera button { justify-content: center; }
+}
+
+/* Formularios de cuenta */
+.form-cuenta { margin-top: 1.25rem; max-width: 36rem; }
+.form-cuenta h3 { margin-top: 0; }
+.form-cuenta label, .confirmar label { display: block; font-weight: 700; }
+.form-cuenta .ayuda { display: block; font-weight: 400; }
+input[type="text"], input[type="email"], input[type="password"] {
+  display: block;
+  width: 100%;
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 0.5rem;
+  background: var(--papel);
+  color: var(--tinta);
+}
+input[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+.casilla label { display: inline; font-weight: 400; }
+.confirmar {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--error);
+  background: var(--suave);
+  max-width: 36rem;
+}
+.confirmar h3 { margin-top: 0; }
+.confirmar[hidden], .form-cuenta[hidden] { display: none; }
+
+/* ======================================================================================
+   Tema ALIA (v1): el diseño de la propuesta de Juan Miranda (carbón y turquesa, chat en un
+   solo recuadro, botones redondos) sobre el asistente real: cuentas propias, políticas y
+   servidor de ALIA. Sin Google, sin fuentes externas: la CSP del sitio solo permite 'self'.
+   ====================================================================================== */
+
+/* Fondo con dos brillos turquesa, como la propuesta. */
+body {
+  background-color: var(--papel);
+  background-image:
+    radial-gradient(ellipse 45% 40% at 0% 0%, var(--brillo), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 100% 60%, var(--brillo), transparent 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+:root[data-contraste="alto"] body { background-image: none; }
+
+/* --- Barra superior --- */
+.cabecera { border-bottom: 0; }
+.cabecera .contenedor { padding-top: 1rem; padding-bottom: 1rem; }
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+}
+.marca img { width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; }
+.marca span, main > .contenedor > h1 {
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-contraste="alto"] .marca span, :root[data-tema="claro"] .marca span,
+:root[data-contraste="alto"] main > .contenedor > h1, :root[data-tema="claro"] main > .contenedor > h1 { background: none; color: var(--acento); }
+.navegacion ul { gap: 0.35rem; }
+.navegacion a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+.navegacion a:hover { color: var(--tinta); background: var(--velo); }
+.navegacion a[aria-current="page"] { color: var(--tinta); background: var(--velo); box-shadow: inset 0 0 0 1px var(--borde); }
+
+/* --- Botones redondos con brillo turquesa --- */
+button, .boton {
+  border-radius: 999px;
+  border: 1px solid var(--borde-boton);
+  background: var(--velo);
+  color: var(--tinta);
+  font-weight: 700;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+button:not(:disabled):hover, .boton:hover {
+  background: var(--velo);
+  border-color: var(--acento);
+  box-shadow: 0 8px 24px var(--sombra-acento);
+  transform: translateY(-2px);
+}
+button[aria-pressed="true"] { background: var(--resalte); border-color: var(--acento); color: var(--tinta); }
+.boton-principal {
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+  border-color: transparent;
+  color: var(--sobre-acento);
+}
+.boton-principal:hover, button.boton-principal:not(:disabled):hover { background: linear-gradient(135deg, var(--acento), var(--acento-2)); filter: none; }
+.boton-texto { background: transparent; border-color: transparent; color: var(--acento); }
+.boton-texto:hover, button.boton-texto:not(:disabled):hover { background: transparent; box-shadow: none; transform: none; }
+:root[data-contraste="alto"] .boton-principal { background: var(--acento); }
+:root[data-contraste="alto"] button:hover, :root[data-contraste="alto"] .boton:hover { box-shadow: none; }
+
+/* --- Recuadros con vidrio oscuro --- */
+.panel, .caja-chat, .descarga, .confirmar {
+  background: var(--vidrio);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+}
+.panel-ajustes { background: var(--suave); border-bottom: 1px solid var(--borde); }
+.panel, .descarga { padding: 1.5rem; }
+.parte { background: var(--suave); border-radius: 12px; }
+.decision { border-top-color: var(--borde); }
+.estado { border: 1px solid var(--acento); border-radius: 12px; background: var(--resalte); }
+.pendiente { border: 1px solid var(--borde); border-radius: 12px; }
+.confirmar { border-left: 4px solid var(--error); }
+
+/* --- Portada del asistente --- */
+main > .contenedor > h1 {
+  margin: 2.5rem 0 0.5rem;
+  text-align: center;
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+main > .contenedor > h1 + p { margin: 0 auto 1rem; text-align: center; color: var(--tinta-suave); }
+
+/* --- Chat en un solo recuadro --- */
+.caja-chat {
+  margin-top: 2rem;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px var(--sombra-acento);
+}
+.bienvenida { padding: 3.5rem 1.5rem 2.5rem; text-align: center; }
+.bienvenida-titulo {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.bienvenida p { max-width: none; margin: 0.6rem 0 0; color: var(--tinta-suave); }
+.bienvenida .bienvenida-titulo { color: var(--tinta); }
+.caja-chat .mensajes { margin: 0; padding: 1.5rem 1.5rem 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.caja-chat .mensajes:empty { padding: 0; }
+
+/* Burbujas con avatar: "IA" para el asistente y "Tú" para la persona. */
+.mensaje {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  max-width: min(85%, 44rem) !important;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.mensaje + .mensaje { margin-top: 0; }
+.mensaje::before {
+  content: "IA";
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+  color: var(--sobre-acento);
+}
+.mensaje .quien { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mensaje p:not(.quien) { grid-column: 2; padding: 0.65rem 1rem; border-radius: 12px; background: var(--burbuja); }
+.mensaje .nota { margin-top: 0.4rem !important; font-size: 0.95rem; background: none !important; padding: 0 1rem !important; color: var(--tinta-suave); }
+.mensaje-persona { align-self: flex-end; grid-template-columns: minmax(0, 1fr) 2rem; }
+.mensaje-persona::before { content: "Tú"; grid-column: 2; background: var(--tinta); color: var(--papel); }
+.mensaje-persona p:not(.quien) { grid-column: 1; grid-row: 1; background: var(--burbuja-persona); }
+.mensaje-asistente { background: none; }
+.mensaje-error::before { content: "!"; background: var(--error); color: var(--papel); }
+.mensaje-error p:not(.quien) { border: 1px solid var(--error); background: transparent; }
+:root[data-contraste="alto"] .mensaje p:not(.quien) { border: 1px solid var(--tinta); }
+
+/* Caja para escribir, al pie del recuadro */
+.caja-chat .formulario { margin: 0; padding: 1rem 1.5rem 1.5rem; border-top: 1px solid var(--borde); }
+textarea, input[type="text"], input[type="email"], input[type="password"] {
+  border: 1px solid var(--borde-campo);
+  border-radius: 12px;
+  background: var(--campo);
+  color: var(--tinta);
+}
+textarea { padding: 0.8rem 1rem; }
+textarea:focus, input:focus { border-color: var(--acento); }
+
+/* --- Descargas como tarjetas --- */
+#lista-descargas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.descarga { margin: 0; }
+.descarga h2 { margin-top: 0; font-size: 1.75rem; }
+.descarga h2::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: 0.75rem;
+  border-radius: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308222f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / 62% no-repeat,
+    linear-gradient(135deg, var(--acento), var(--acento-2));
+}
+.suma { color: var(--acento); }
+
+/* --- Pie --- */
+.pie { border-top: 1px solid var(--borde); color: var(--tinta-suave); }
+.pie a { color: var(--tinta); }
+:root[data-tema="claro"] .descarga h2::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / 62% no-repeat,
+    linear-gradient(135deg, var(--acento), var(--acento-2));
+}
+:root[data-contraste="alto"] .descarga h2::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / 62% no-repeat, var(--acento);
+}
