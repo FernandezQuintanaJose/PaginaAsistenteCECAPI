@@ -62,16 +62,16 @@ async function abrirVivo(respuestas) {
   await pagina.waitForTimeout(300);
   return { pagina, consultadas };
 }
-const release = (repo, archivo, extra = {}) => ({ status: 200, json: { tag_name: "v1.0.0", assets: [
+const release = (repo, archivo, extra = {}) => ({ status: 200, json: [{ tag_name: "v1.0.0", assets: [
   { name: archivo, size: 5 * 1048576, digest: "sha256:" + HASH, browser_download_url: `${base}/${repo}/releases/download/v1.0.0/${archivo}` },
-  { name: archivo + ".sha256", size: 100, browser_download_url: `${base}/${repo}/releases/download/v1.0.0/${archivo}.sha256` } ], ...extra } });
+  { name: archivo + ".sha256", size: 100, browser_download_url: `${base}/${repo}/releases/download/v1.0.0/${archivo}.sha256` } ], ...extra }] });
 
 let v = await abrirVivo({ android: release("EstadiasAppMobil", "ALIA-v1.0.0.apk"), windows: release("WindowsCECAPI", "ALIA-1.0.0.exe") });
 let texto = await v.pagina.textContent("#lista-descargas");
 revisar((await v.pagina.locator("a.boton-principal").count()) === 2, "con versión publicada en GitHub, aparecen los dos enlaces de descarga");
 revisar(texto.includes("v1.0.0") && texto.includes("5 MB") && texto.includes(HASH), "se ven versión, tamaño y SHA-256 que informa GitHub");
 revisar((await v.pagina.locator("a.boton-principal").first().getAttribute("href")).startsWith(base + "/EstadiasAppMobil/releases/download/"), "el enlace de Android apunta a GitHub Releases");
-revisar(v.consultadas.length === 2 && v.consultadas.every((u) => u.startsWith("https://api.github.com/repos/FernandezQuintanaJose/") && u.endsWith("/releases/latest")), "solo consulta la última versión de los dos repositorios de CECAPI");
+revisar(v.consultadas.length === 2 && v.consultadas.every((u) => u.startsWith("https://api.github.com/repos/FernandezQuintanaJose/") && u.includes("/releases?per_page=")), "solo consulta la última versión de los dos repositorios de CECAPI");
 
 v = await abrirVivo({ android: { status: 404, json: {} }, windows: { status: 404, json: {} } });
 texto = await v.pagina.textContent("#lista-descargas");
@@ -82,12 +82,20 @@ texto = await v.pagina.textContent("#lista-descargas");
 revisar(texto.includes("No se pudo consultar la última versión de Android") && texto.includes("No se pudo consultar la última versión de Windows"), "si GitHub no responde, lo avisa y no dice que no hay versión");
 revisar((await v.pagina.locator('a[href="https://github.com/FernandezQuintanaJose/EstadiasAppMobil/releases"]').count()) === 1, "ofrece abrir la lista de versiones en GitHub");
 
-v = await abrirVivo({ android: release("EstadiasAppMobil", "ALIA.apk", { assets: [{ name: "ALIA.apk", size: 1, browser_download_url: "https://ejemplo.com/ALIA.apk" }] }), windows: { status: 200, json: { tag_name: "v1", assets: [{ name: "solo-notas.txt", size: 1, browser_download_url: `${base}/WindowsCECAPI/releases/download/v1/solo-notas.txt` }] } } });
+v = await abrirVivo({ android: release("EstadiasAppMobil", "ALIA.apk", { assets: [{ name: "ALIA.apk", size: 1, browser_download_url: "https://ejemplo.com/ALIA.apk" }] }), windows: { status: 200, json: [{ tag_name: "v1", assets: [{ name: "solo-notas.txt", size: 1, browser_download_url: `${base}/WindowsCECAPI/releases/download/v1/solo-notas.txt` }] }] } });
 revisar((await v.pagina.locator("a.boton-principal").count()) === 0, "un archivo fuera de GitHub Releases o que no es el instalador se descarta");
 
-v = await abrirVivo({ android: { status: 200, json: { tag_name: "v2", assets: [{ name: "ALIA-v2.apk", size: 2097152, browser_download_url: `${base}/EstadiasAppMobil/releases/download/v2/ALIA-v2.apk` }, { name: "ALIA-v2.apk.sha256", size: 90, browser_download_url: `${base}/EstadiasAppMobil/releases/download/v2/ALIA-v2.apk.sha256` }] } }, windows: { status: 404, json: {} } });
+v = await abrirVivo({ android: { status: 200, json: [{ tag_name: "v2", assets: [{ name: "ALIA-v2.apk", size: 2097152, browser_download_url: `${base}/EstadiasAppMobil/releases/download/v2/ALIA-v2.apk` }, { name: "ALIA-v2.apk.sha256", size: 90, browser_download_url: `${base}/EstadiasAppMobil/releases/download/v2/ALIA-v2.apk.sha256` }] }] }, windows: { status: 404, json: {} } });
 texto = await v.pagina.textContent("#lista-descargas");
 revisar(texto.includes("ALIA-v2.apk.sha256") && texto.includes("sin dato"), "sin suma en la respuesta de GitHub, remite al archivo .sha256 de la misma versión");
+
+
+v = await abrirVivo({ android: { status: 200, json: [
+  { tag_name: "v1.0-motor-de-descripcion", assets: [{ name: "SHA256SUMS", size: 372, browser_download_url: `${base}/EstadiasAppMobil/releases/download/v1.0-motor-de-descripcion/SHA256SUMS` }] },
+  { tag_name: "borrador", draft: true, assets: [{ name: "ALIA-borrador.apk", size: 1, browser_download_url: `${base}/EstadiasAppMobil/releases/download/borrador/ALIA-borrador.apk` }] },
+  { tag_name: "app-v1.0.0", assets: [{ name: "ALIA-app-v1.0.0-prueba.apk", size: 3145728, digest: "sha256:" + HASH, browser_download_url: `${base}/EstadiasAppMobil/releases/download/app-v1.0.0/ALIA-app-v1.0.0-prueba.apk` }] }] }, windows: { status: 404, json: {} } });
+texto = await v.pagina.textContent("#lista-descargas");
+revisar(texto.includes("app-v1.0.0") && texto.includes("3 MB") && !texto.includes("borrador"), "salta el release del motor y los borradores y muestra el que trae el instalador");
 
 await navegador.close();
 servidor.close();

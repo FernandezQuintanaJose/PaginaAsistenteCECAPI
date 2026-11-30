@@ -62,16 +62,25 @@
     };
   }
 
-  // Última versión publicada de la app. Resuelve con los datos de la tarjeta, o con null si no hay ninguna.
-  // Rechaza si GitHub no responde (sin internet, límite de consultas), para avisarlo aparte.
+  // Última versión publicada de la app que trae su instalador (el repositorio de Android también tiene un release con
+  // el motor de descripción, que no es una versión de la app). Resuelve con los datos de la tarjeta, o con null si no hay
+  // ninguna. Rechaza si GitHub no responde (sin internet, límite de consultas), para avisarlo aparte.
   function consultarUltima(app) {
     var origen = ORIGEN[app.id];
     if (!origen) return Promise.resolve(null);
-    var direccion = "https://api.github.com/repos/" + DUENO + "/" + origen.repo + "/releases/latest";
+    var direccion = "https://api.github.com/repos/" + DUENO + "/" + origen.repo + "/releases?per_page=10";
     return fetch(direccion, { headers: { Accept: "application/vnd.github+json" } }).then(function (res) {
       if (res.status === 404) return null;
       if (!res.ok) throw new Error("github " + res.status);
-      return res.json().then(function (release) { return desdeRelease(app, release); });
+      return res.json().then(function (lista) {
+        if (!Array.isArray(lista)) return null;
+        for (var i = 0; i < lista.length; i++) {
+          if (!lista[i] || lista[i].draft || lista[i].prerelease) continue;
+          var tarjeta = desdeRelease(app, lista[i]);
+          if (tarjeta) return tarjeta;
+        }
+        return null;
+      });
     });
   }
 

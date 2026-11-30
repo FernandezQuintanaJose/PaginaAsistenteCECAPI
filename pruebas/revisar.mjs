@@ -27,8 +27,8 @@ for (const esquema of ["light", "dark", "alto", "oscuro-manual", "claro-manual",
     const android = r.request().url().includes("EstadiasAppMobil");
     const repo = android ? "EstadiasAppMobil" : "WindowsCECAPI";
     const archivo = android ? "ALIA-v1.0.0.apk" : "ALIA-1.0.0.exe";
-    return r.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json: { tag_name: "v1.0.0", assets: [
-      { name: archivo, size: 5242880, digest: "sha256:" + "a".repeat(64), browser_download_url: `https://github.com/FernandezQuintanaJose/${repo}/releases/download/v1.0.0/${archivo}` }] } });
+    return r.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json: [{ tag_name: "v1.0.0", assets: [
+      { name: archivo, size: 5242880, digest: "sha256:" + "a".repeat(64), browser_download_url: `https://github.com/FernandezQuintanaJose/${repo}/releases/download/v1.0.0/${archivo}` }] }] });
   });
   if (esquema === "texto-grande") await contexto.addInitScript(() => localStorage.setItem("cecapi.escala", "2"));
   if (esquema === "alto") await contexto.addInitScript(() => localStorage.setItem("cecapi.contraste", "alto"));
