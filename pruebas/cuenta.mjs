@@ -93,8 +93,6 @@ async function abrir(opciones = {}) {
 }
 
 async function aceptarPoliticas(p) {
-  const total = Number((await p.textContent("#politica-progreso")).match(/de (\d+)/)[1]);
-  for (let i = 1; i < total; i++) await p.click("#politica-siguiente");
   await p.check("#politica-edad");
   await p.click("#politica-aceptar");
 }

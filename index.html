@@ -14,7 +14,7 @@
   <script src="assets/js/lectura.v2.js" defer></script>
   <script src="assets/js/config.v3.js" defer></script>
   <script src="assets/js/api.v4.js" defer></script>
-  <script src="assets/js/asistente.v4.js" defer></script>
+  <script src="assets/js/asistente.v5.js" defer></script>
 </head>
 <body>
   <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -73,34 +73,37 @@
       <p id="estado-servidor" class="estado" role="status" hidden></p>
       <p id="anuncio" class="solo-lector" aria-live="polite"></p>
 
-      <!-- Políticas: se leen por partes antes de usar el asistente. -->
+      <!-- Aceptación sencilla: casilla y botón. Leer las políticas es opcional. -->
       <section id="politicas" class="panel" aria-labelledby="titulo-politicas" hidden>
-        <h2 id="titulo-politicas">Antes de empezar: políticas de uso y privacidad</h2>
-        <p>Léelas por partes con los botones. Para usar el asistente hay que llegar al final, declarar que eres mayor de edad y aceptarlas. Pasar las partes sin leerlas no cuenta como aceptar.</p>
-        <p><a href="politicas.html">Leer todo el texto en una sola página</a></p>
+        <h2 id="titulo-politicas">Antes de empezar: términos de uso y privacidad</h2>
+        <p>Para usar el asistente, marca la casilla y pulsa Aceptar. Leer las políticas es opcional.</p>
 
-        <div class="lector-politica">
-          <p id="politica-progreso" class="progreso" aria-hidden="true"></p>
-          <div id="politica-parte" class="parte"></div>
-        </div>
-
-        <div class="botonera">
-          <button type="button" id="politica-escuchar" aria-pressed="false">Escuchar en voz alta</button>
-          <button type="button" id="politica-repetir">Repetir</button>
-          <button type="button" id="politica-siguiente">Siguiente</button>
-        </div>
-
-        <div id="politica-decision" class="decision" role="group" aria-labelledby="titulo-decision">
-          <h3 id="titulo-decision">Tu decisión</h3>
+        <div id="politica-decision" role="group" aria-labelledby="titulo-politicas">
           <p class="casilla">
             <input type="checkbox" id="politica-edad">
-            <label for="politica-edad">Declaro que tengo 18 años o más.</label>
+            <label for="politica-edad">Tengo 18 años o más y acepto los términos de uso y el aviso de privacidad.</label>
           </p>
-          <p id="politica-requisito" class="ayuda"></p>
+          <p id="politica-requisito" class="ayuda" role="status"></p>
           <div class="botonera">
             <button type="button" id="politica-aceptar" class="boton-principal" aria-describedby="politica-requisito">Aceptar</button>
             <button type="button" id="politica-rechazar" class="boton-texto">Rechazar</button>
             <button type="button" id="politica-despues" class="boton-texto">Después</button>
+          </div>
+        </div>
+
+        <div class="botonera">
+          <button type="button" id="politica-leer" aria-expanded="false" aria-controls="politica-lectura">Leer las políticas</button>
+        </div>
+        <div id="politica-lectura" class="decision" hidden>
+          <p><a href="politicas.html">Leer todo el texto en una sola página</a></p>
+          <div class="lector-politica">
+            <p id="politica-progreso" class="progreso" aria-hidden="true"></p>
+            <div id="politica-parte" class="parte"></div>
+          </div>
+          <div class="botonera">
+            <button type="button" id="politica-escuchar" aria-pressed="false">Escuchar en voz alta</button>
+            <button type="button" id="politica-repetir">Repetir</button>
+            <button type="button" id="politica-siguiente">Siguiente</button>
           </div>
         </div>
       </section>

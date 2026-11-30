@@ -28,7 +28,6 @@
   var partes = [];
   var versionPoliticas = null;
   var indice = 0;
-  var maxVisto = 0;
   var vozPoliticas = false;
 
   function cargarPoliticas() {
@@ -57,7 +56,6 @@
 
   function mostrarParte(i, conFoco) {
     indice = i;
-    maxVisto = Math.max(maxVisto, i);
     var parte = partes[i];
     var caja = $("politica-parte");
     caja.textContent = "";
@@ -75,7 +73,7 @@
       caja.appendChild(p);
     });
     $("politica-progreso").textContent = "Parte " + (i + 1) + " de " + partes.length + ".";
-    $("politica-siguiente").textContent = i === partes.length - 1 ? "Ir a la decisión" : "Siguiente";
+    $("politica-siguiente").textContent = i === partes.length - 1 ? "Volver a la casilla" : "Siguiente";
     if (conFoco) titulo.focus();
     if (vozPoliticas) voz.decir("Parte " + (i + 1) + " de " + partes.length + ". " + parte.titulo + ". " + parte.parrafos.join(" "));
   }
@@ -115,16 +113,22 @@
       $("politica-edad").focus();
     });
 
+    $("politica-leer").addEventListener("click", function () {
+      var abrir = $("politica-lectura").hidden;
+      $("politica-lectura").hidden = !abrir;
+      this.setAttribute("aria-expanded", String(abrir));
+      this.textContent = abrir ? "Ocultar las políticas" : "Leer las políticas";
+      if (abrir) { mostrarParte(indice, true); return; }
+      vozPoliticas = false;
+      $("politica-escuchar").setAttribute("aria-pressed", "false");
+      voz.callar();
+    });
+    $("politica-edad").addEventListener("change", function () { $("politica-requisito").textContent = ""; });
+
     $("politica-aceptar").addEventListener("click", function () {
       var requisito = $("politica-requisito");
-      if (maxVisto < partes.length - 1) {
-        requisito.textContent = "Para aceptar, primero llega a la última parte. Vas en la parte " +
-          (indice + 1) + " de " + partes.length + ".";
-        $("politica-siguiente").focus();
-        return;
-      }
       if (!$("politica-edad").checked) {
-        requisito.textContent = "Para aceptar, marca la declaración de que tienes 18 años o más.";
+        requisito.textContent = "Para continuar, marca la casilla: tienes 18 años o más y aceptas los términos y el aviso de privacidad.";
         $("politica-edad").focus();
         return;
       }
@@ -144,7 +148,7 @@
     });
     $("volver-politicas").addEventListener("click", function () {
       mostrarPoliticas();
-      mostrarParte(indice, true);
+      $("politica-edad").focus();
     });
   }
 

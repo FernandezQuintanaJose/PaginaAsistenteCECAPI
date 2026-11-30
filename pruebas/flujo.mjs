@@ -56,26 +56,28 @@ revisar(await pagina.evaluate(() => document.documentElement.getAttribute("data-
 await pagina.keyboard.press("Escape");
 revisar(await pagina.isHidden("#panel-ajustes") && await pagina.evaluate(() => document.activeElement.id === "abrir-ajustes"), "Escape cierra el panel y devuelve el foco al botón");
 await pagina.click("#abrir-ajustes");
-await pagina.click("#politica-parte");
+await pagina.click("#titulo-politicas");
 revisar(await pagina.isHidden("#panel-ajustes"), "tocar fuera cierra el panel");
 await pagina.evaluate(() => { localStorage.clear(); });
 await pagina.reload({ waitUntil: "networkidle" });
 revisar(await pagina.isVisible("#politicas"), "las políticas aparecen antes del chat");
 revisar(await pagina.isHidden("#chat"), "el chat está oculto sin aceptar");
-revisar((await pagina.textContent("#politica-progreso")).startsWith("Parte 1 de"), "empieza en la parte 1");
+revisar(await pagina.isHidden("#politica-lectura"), "leer las políticas es opcional: empiezan ocultas");
 
 await pagina.click("#politica-aceptar");
-revisar((await pagina.textContent("#politica-requisito")).includes("última parte"), "no deja aceptar sin llegar al final");
+revisar((await pagina.textContent("#politica-requisito")).includes("18 años"), "no deja aceptar sin marcar la casilla");
 
+await pagina.click("#politica-leer");
+revisar(await pagina.isVisible("#politica-lectura") && (await pagina.getAttribute("#politica-leer", "aria-expanded")) === "true", "el botón muestra las políticas");
+revisar((await pagina.textContent("#politica-progreso")).startsWith("Parte 1 de"), "empieza en la parte 1");
+revisar(await pagina.evaluate(() => document.activeElement.tagName === "H3"), "el foco va al título de cada parte");
 const total = Number((await pagina.textContent("#politica-progreso")).match(/de (\d+)/)[1]);
 for (let i = 1; i < total; i++) await pagina.click("#politica-siguiente");
-revisar((await pagina.textContent("#politica-siguiente")) === "Ir a la decisión", "la última parte ofrece ir a la decisión");
-revisar(await pagina.evaluate(() => document.activeElement.tagName === "H3"), "el foco va al título de cada parte");
+revisar((await pagina.textContent("#politica-siguiente")) === "Volver a la casilla", "la última parte ofrece volver a la casilla");
 await pagina.click("#politica-siguiente");
-revisar(await pagina.evaluate(() => document.activeElement.id === "politica-edad"), "ir a la decisión lleva a la casilla de edad");
-
-await pagina.click("#politica-aceptar");
-revisar((await pagina.textContent("#politica-requisito")).includes("18 años"), "no deja aceptar sin declarar 18+");
+revisar(await pagina.evaluate(() => document.activeElement.id === "politica-edad"), "lleva a la casilla");
+await pagina.click("#politica-leer");
+revisar(await pagina.isHidden("#politica-lectura"), "se pueden volver a ocultar");
 
 await pagina.check("#politica-edad");
 await pagina.click("#politica-aceptar");
