@@ -14,7 +14,7 @@ La ficha del proyecto está en `docs/FICHA.md`, las reglas comunes en `docs/FICH
 | `404.html` | Usa `<base href="/">` (dominio propio `alia-invidentes.com`, ver `CNAME`) |
 | `assets/js/config.v3.js` | Servidor, rutas y reglas de cuenta. Público: sin llaves |
 | `assets/js/api.v4.js` | Cliente del servidor con tiempo de espera y errores en español |
-| `assets/js/asistente.v5.js` | Lógica de la página: políticas, cuenta, chat |
+| `assets/js/asistente.v6.js` | Lógica de la página: políticas, cuenta, chat |
 | `assets/css/`, `assets/fuentes/`, `preferencias.v4.js`, `lectura.v2.js` | Igual que en PaginaCECAPI (estilos del asistente en `asistente.v5.css`) |
 
 ## Cómo funciona

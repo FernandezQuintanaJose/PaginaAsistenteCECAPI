@@ -25,10 +25,31 @@
   }
 
   // ------------------------------------------------------------------ Políticas
+  var todas = [];
   var partes = [];
+  var seccion = null; // "terminos", "privacidad" o cerrado
   var versionPoliticas = null;
   var indice = 0;
   var vozPoliticas = false;
+
+  function partesDe(nombre) {
+    return todas.filter(function (p) { return p.seccion === nombre; });
+  }
+
+  // Abre los términos o la privacidad; con null se ocultan.
+  function abrirSeccion(nombre) {
+    seccion = nombre;
+    $("politica-lectura").hidden = !nombre;
+    [["terminos", "leer-terminos", "Leer términos de uso", "Ocultar los términos"],
+     ["privacidad", "leer-privacidad", "Leer políticas de privacidad", "Ocultar la privacidad"]].forEach(function (b) {
+      $(b[1]).setAttribute("aria-expanded", String(nombre === b[0]));
+      $(b[1]).textContent = nombre === b[0] ? b[3] : b[2];
+    });
+    if (nombre) { partes = partesDe(nombre); mostrarParte(0, true); return; }
+    vozPoliticas = false;
+    $("politica-escuchar").setAttribute("aria-pressed", "false");
+    voz.callar();
+  }
 
   function cargarPoliticas() {
     return fetch("politicas.html", { cache: "no-cache" })
@@ -37,13 +58,15 @@
         var doc = new DOMParser().parseFromString(html, "text/html");
         var articulo = doc.getElementById("texto-politicas");
         versionPoliticas = articulo.getAttribute("data-version");
-        partes = Array.prototype.map.call(articulo.querySelectorAll(".parte-politica"), function (s) {
+        todas = Array.prototype.map.call(articulo.querySelectorAll(".parte-politica"), function (s) {
           return {
+            seccion: s.getAttribute("data-seccion"),
             titulo: s.querySelector("h2").textContent.trim(),
             parrafos: Array.prototype.map.call(s.querySelectorAll("p"), function (p) { return p.textContent.trim(); })
           };
         });
-        if (!partes.length) throw new Error();
+        partes = partesDe("terminos");
+        if (!partes.length || !partesDe("privacidad").length) throw new Error();
       });
   }
 
@@ -113,22 +136,15 @@
       $("politica-edad").focus();
     });
 
-    $("politica-leer").addEventListener("click", function () {
-      var abrir = $("politica-lectura").hidden;
-      $("politica-lectura").hidden = !abrir;
-      this.setAttribute("aria-expanded", String(abrir));
-      this.textContent = abrir ? "Ocultar las políticas" : "Leer las políticas";
-      if (abrir) { mostrarParte(indice, true); return; }
-      vozPoliticas = false;
-      $("politica-escuchar").setAttribute("aria-pressed", "false");
-      voz.callar();
+    ["terminos", "privacidad"].forEach(function (nombre) {
+      $("leer-" + nombre).addEventListener("click", function () { abrirSeccion(seccion === nombre ? null : nombre); });
     });
     $("politica-edad").addEventListener("change", function () { $("politica-requisito").textContent = ""; });
 
     $("politica-aceptar").addEventListener("click", function () {
       var requisito = $("politica-requisito");
       if (!$("politica-edad").checked) {
-        requisito.textContent = "Para continuar, marca la casilla: tienes 18 años o más y aceptas los términos y el aviso de privacidad.";
+        requisito.textContent = "Para continuar, marca la casilla: tienes 18 años o más y aceptas los términos de uso y las políticas de privacidad.";
         $("politica-edad").focus();
         return;
       }
@@ -302,7 +318,7 @@
       e = errorCorreo(valor(f, "correo")); if (e) return { texto: e, campo: campo(f, "correo") };
       e = errorContrasena(campo(f, "contrasena").value); if (e) return { texto: e, campo: campo(f, "contrasena") };
       if (campo(f, "contrasena").value !== campo(f, "repetir").value) return { texto: "Las dos contraseñas no son iguales.", campo: campo(f, "repetir") };
-      if (!campo(f, "mayor").checked) return { texto: "Para crear la cuenta, marca que tienes 18 años o más.", campo: campo(f, "mayor") };
+      if (!campo(f, "mayor").checked) return { texto: "Para crear la cuenta, marca que tienes 18 años o más y aceptas los términos de uso y las políticas de privacidad.", campo: campo(f, "mayor") };
       return null;
     }, function (f) {
       var correo = valor(f, "correo");

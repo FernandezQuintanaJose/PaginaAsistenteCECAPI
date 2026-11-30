@@ -62,22 +62,25 @@ await pagina.evaluate(() => { localStorage.clear(); });
 await pagina.reload({ waitUntil: "networkidle" });
 revisar(await pagina.isVisible("#politicas"), "las políticas aparecen antes del chat");
 revisar(await pagina.isHidden("#chat"), "el chat está oculto sin aceptar");
-revisar(await pagina.isHidden("#politica-lectura"), "leer las políticas es opcional: empiezan ocultas");
+revisar(await pagina.isHidden("#politica-lectura"), "leer es opcional: el texto empieza oculto");
+revisar(await pagina.evaluate(() => !!(document.getElementById("leer-privacidad").compareDocumentPosition(document.getElementById("politica-edad")) & Node.DOCUMENT_POSITION_FOLLOWING)), "primero se ofrece leer y después va la casilla");
 
 await pagina.click("#politica-aceptar");
-revisar((await pagina.textContent("#politica-requisito")).includes("18 años"), "no deja aceptar sin marcar la casilla");
+revisar((await pagina.textContent("#politica-requisito")).includes("18 años"), "no deja continuar sin marcar la casilla");
 
-await pagina.click("#politica-leer");
-revisar(await pagina.isVisible("#politica-lectura") && (await pagina.getAttribute("#politica-leer", "aria-expanded")) === "true", "el botón muestra las políticas");
-revisar((await pagina.textContent("#politica-progreso")).startsWith("Parte 1 de"), "empieza en la parte 1");
-revisar(await pagina.evaluate(() => document.activeElement.tagName === "H3"), "el foco va al título de cada parte");
-const total = Number((await pagina.textContent("#politica-progreso")).match(/de (\d+)/)[1]);
-for (let i = 1; i < total; i++) await pagina.click("#politica-siguiente");
-revisar((await pagina.textContent("#politica-siguiente")) === "Volver a la casilla", "la última parte ofrece volver a la casilla");
-await pagina.click("#politica-siguiente");
-revisar(await pagina.evaluate(() => document.activeElement.id === "politica-edad"), "lleva a la casilla");
-await pagina.click("#politica-leer");
-revisar(await pagina.isHidden("#politica-lectura"), "se pueden volver a ocultar");
+for (const [boton, primera] of [["#leer-terminos", "Qué es el asistente"], ["#leer-privacidad", "Quién es responsable"]]) {
+  await pagina.click(boton);
+  revisar(await pagina.isVisible("#politica-lectura") && (await pagina.getAttribute(boton, "aria-expanded")) === "true", `${boton} muestra su texto`);
+  revisar((await pagina.textContent("#politica-parte h3")).includes(primera), `${boton} empieza en "${primera}"`);
+  revisar(await pagina.evaluate(() => document.activeElement.tagName === "H3"), "el foco va al título de cada parte");
+  const total = Number((await pagina.textContent("#politica-progreso")).match(/de (\d+)/)[1]);
+  for (let i = 1; i < total; i++) await pagina.click("#politica-siguiente");
+  revisar((await pagina.textContent("#politica-siguiente")) === "Volver a la casilla", "la última parte ofrece volver a la casilla");
+  await pagina.click("#politica-siguiente");
+  revisar(await pagina.evaluate(() => document.activeElement.id === "politica-edad"), "lleva a la casilla");
+}
+await pagina.click("#leer-privacidad");
+revisar(await pagina.isHidden("#politica-lectura"), "se puede volver a ocultar");
 
 await pagina.check("#politica-edad");
 await pagina.click("#politica-aceptar");
