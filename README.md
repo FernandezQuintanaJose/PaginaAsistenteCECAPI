@@ -10,7 +10,7 @@ La ficha del proyecto está en `docs/FICHA.md`, las reglas comunes en `docs/FICH
 |---|---|
 | `index.html` | Asistente: políticas por partes, cuenta y chat |
 | `politicas.html` | Políticas de uso y privacidad (borrador). Es la única fuente del texto: `index.html` lo lee de aquí |
-| `descargas.html` | Descargas con versión, tamaño y SHA-256, leídas de `datos/descargas.v1.json`. Solo enlaces a GitHub Releases |
+| `descargas.html` | Descargas con versión, tamaño y SHA-256. Muestra lo que diga `datos/descargas.v1.json` y, si una app no tiene versión escrita ahí, consulta la última publicada en GitHub Releases (`descargas.v4.js`). Solo enlaces a GitHub Releases |
 | `404.html` | Usa `<base href="/">` (dominio propio `alia-invidentes.com`, ver `CNAME`) |
 | `assets/js/config.v3.js` | Servidor, rutas y reglas de cuenta. Público: sin llaves |
 | `assets/js/api.v4.js` | Cliente del servidor con tiempo de espera y errores en español |
@@ -65,7 +65,7 @@ Opciones para el equipo del servidor (Módulo 3), a decidir: CORS solo para `htt
 | Decidir si se permite usar sin cuenta (`permitirSinCuenta`) | CECAPI y equipo |
 | Datos entre corchetes de `politicas.html` y revisión legal (diferida) | CECAPI y asesor |
 | Correo de contacto para derechos ARCO: el que confirme CECAPI | CECAPI |
-| Llenar `datos/descargas.v1.json` con enlaces a GitHub Releases | Equipos de Android y Windows |
+| Publicar un release (etiqueta `vX.Y.Z`) en EstadiasAppMobil y en WindowsCECAPI con su `.apk` y su `.exe`. La página los muestra sola; `datos/descargas.v1.json` solo hace falta para fijar una versión a mano | Equipos de Android y Windows |
 | Dominio | Titular |
 
 ## Publicar una versión de app
