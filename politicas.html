@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/svg+xml" href="assets/img/alia-logo.svg">
+  <title>Políticas de uso y privacidad, ALIA, asistente de voz</title>
+  <meta name="description" content="Políticas de uso y aviso de privacidad de ALIA y sus apps.">
+  <link rel="preload" href="assets/fuentes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/alia.v2.css">
+  <script src="assets/js/preferencias.v4.js"></script>
+  <script src="assets/js/lectura.v2.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="./"><img src="assets/img/alia-logo.svg" alt="" width="40" height="40"><span>ALIA</span></a>
+      <button type="button" id="abrir-ajustes" class="boton-ajustes" aria-expanded="false" aria-controls="panel-ajustes" hidden>Ajustes de lectura</button>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="./">Asistente</a></li>
+          <li><a href="descargas.html">Descargar apps</a></li>
+          <li><a href="politicas.html" aria-current="page">Políticas</a></li>
+          <li><a href="https://cecapi-dgo.com/">Sitio de CECAPI</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="panel-ajustes" class="panel-ajustes" hidden>
+    <div class="contenedor">
+      <div class="bloque-ajuste">
+        <p class="rotulo" id="rotulo-texto">Tamaño del texto</p>
+        <div class="grupo" role="group" aria-labelledby="rotulo-texto">
+          <button type="button" id="texto-menos">Más chico</button>
+          <button type="button" id="texto-mas">Más grande</button>
+        </div>
+      </div>
+      <div class="bloque-ajuste">
+        <p class="rotulo" id="rotulo-tema">Tema de color</p>
+        <div class="grupo" role="group" aria-labelledby="rotulo-tema">
+          <button type="button" data-tema-boton="auto" aria-pressed="true">Automático</button>
+          <button type="button" data-tema-boton="claro" aria-pressed="false">Claro</button>
+          <button type="button" data-tema-boton="oscuro" aria-pressed="false">Oscuro</button>
+        </div>
+      </div>
+      <div class="bloque-ajuste">
+        <p class="rotulo" id="rotulo-contraste">Contraste</p>
+        <div class="grupo" role="group" aria-labelledby="rotulo-contraste">
+          <button type="button" id="contraste" aria-pressed="false">Contraste alto</button>
+        </div>
+      </div>
+      <div class="bloque-ajuste">
+        <p class="rotulo" id="rotulo-voz">Lectura en voz alta</p>
+        <div class="grupo" role="group" aria-labelledby="rotulo-voz">
+          <button type="button" id="escuchar" aria-pressed="false">Escuchar esta página</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="aviso-ajustes" class="solo-lector" role="status"></p>
+  <div id="controles-lectura" class="barra-lectura" hidden>
+    <div class="contenedor">
+      <button type="button" id="lectura-repetir">Repetir párrafo</button>
+      <button type="button" id="lectura-siguiente">Siguiente párrafo</button>
+      <button type="button" id="lectura-detener">Detener lectura</button>
+    </div>
+  </div>
+
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor">
+      <h1>Políticas de uso y privacidad</h1>
+      <p class="pendiente" data-sin-lectura>Borrador del 30 de noviembre de 2026, basado en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Debe revisarlo un asesor legal antes de publicarse. No sustituye asesoría legal. Los datos entre corchetes están pendientes.</p>
+
+      <!-- Cada <section class="parte-politica"> es una parte que el asistente lee por separado.
+           Al cambiar el texto, cambiar también data-version: quien ya aceptó tendrá que aceptar de nuevo. -->
+      <article id="texto-politicas" data-version="2026-11-30-final">
+        <section class="parte-politica" data-seccion="terminos">
+          <h2>Qué es el asistente</h2>
+          <p>ALIA responde preguntas en español usando inteligencia artificial. Funciona en esta página, en la app para Android y en la app para Windows.</p>
+          <p>Las apps se descargan solo desde esta página o desde GitHub: el archivo APK para Android y el archivo .exe para Windows. No están en Google Play ni en la Microsoft Store.</p>
+          <p>Es solo para personas de 18 años o más.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Quién es responsable de tus datos</h2>
+          <p>Responsable de ALIA: José Fernández Quintana. Domicilio para efectos de este aviso: Calle Jacarandá 1603, colonia Valle Florido, código postal 34226, Durango, Durango. Correo para solicitudes sobre tus datos: dragonsteam.3141@gmail.com.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="terminos">
+          <h2>Tu cuenta</h2>
+          <p>Para usar el asistente creas una cuenta con un nombre de usuario, un correo electrónico y una contraseña. Después puedes entrar con tu correo o con tu nombre de usuario. No se usa el acceso con Google.</p>
+          <p>Al crear la cuenta confirmas que tienes 18 años o más.</p>
+          <p>Te enviamos un código al correo para confirmar tu registro y para recuperar tu contraseña. El código sirve solo para eso.</p>
+          <p>Tu contraseña se guarda cifrada, no tal como la escribes.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Qué datos usamos</h2>
+          <p>Tu nombre de usuario, tu correo y tu contraseña cifrada.</p>
+          <p>Las preguntas que escribes o dices y las respuestas que recibes.</p>
+          <p>La fecha en que aceptas estas políticas y la versión que aceptaste.</p>
+          <p>Cuántas preguntas haces al día, para repartir el uso entre todas las personas.</p>
+          <p>En la app para Android, si activas el servicio de accesibilidad de ALIA, la app puede leer el contenido de la pantalla y tomar una captura temporal para leer su texto o describirla en voz alta. Esa captura se analiza en el teléfono, no se guarda y no se envía al servidor.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Datos de salud y datos personales en tus preguntas</h2>
+          <p>No te pedimos datos de salud. No los escribas ni los dictes en tus preguntas, porque los datos sobre tu salud o una discapacidad se consideran sensibles.</p>
+          <p>El asistente bloquea las preguntas que traen correo, teléfono, número de tarjeta, CURP, RFC o contraseñas, y no las manda a la inteligencia artificial. No detecta nombres, domicilios ni datos de salud: si los escribes, sí se envían.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Para qué los usamos</h2>
+          <p>Para tu cuenta, para responder tus preguntas, para que cada persona tenga un límite diario justo de uso y para guardar constancia de que aceptaste estas políticas.</p>
+          <p>No usamos tus datos para publicidad y no los vendemos.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Con quién se comparten</h2>
+          <p>Para generar la respuesta, tu pregunta se envía a Groq, un servicio de inteligencia artificial que puede estar fuera de México.</p>
+          <p>El servidor del asistente funciona en Render y la base de datos en Neon. Estos servicios están fuera de México.</p>
+          <p>Para enviarte los códigos de registro y de recuperación se usa Resend, un servicio de envío de correo. Recibe tu dirección de correo y el mensaje con el código. También puede estar fuera de México.</p>
+          <p>En la app para Android, si activas la búsqueda en Wikipedia, que viene apagada, el texto de una frase que la app no entiende o de una pregunta sencilla se envía a Wikipedia o Wikidata.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Cuánto tiempo guardamos los datos</h2>
+          <p>Tu cuenta se conserva hasta que la elimines o nos lo pidas.</p>
+          <p>Los datos de tus conversaciones se borran después de 90 días.</p>
+          <p>Desde el asistente puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos. Al cerrar sesión, esta página también borra la conversación de tu navegador.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="privacidad">
+          <h2>Tus derechos</h2>
+          <p>Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso. También puedes retirar tu consentimiento.</p>
+          <p>Para hacerlo, escribe a dragonsteam.3141@gmail.com.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="terminos">
+          <h2>Límites del asistente</h2>
+          <p>Las respuestas las genera una inteligencia artificial y pueden tener errores. No sustituyen la opinión de un médico, un abogado u otro profesional.</p>
+          <p>En una emergencia, llama al 911.</p>
+        </section>
+
+        <section class="parte-politica" data-seccion="terminos">
+          <h2>Cambios a estas políticas</h2>
+          <p>Si estas políticas cambian, te las volveremos a mostrar y tendrás que aceptarlas de nuevo para seguir usando el asistente.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <ul>
+        <li><a href="./">Volver al asistente</a></li>
+        <li><a href="descargas.html">Descargar apps</a></li>
+      </ul>
+      <p>Centro de Capacitación para Invidentes A. C., Durango.</p>
+      <p><a class="boton" href="https://cecapi-dgo.com/">Sitio desarrollado con afiliación del CECAPI</a></p>
+    </div>
+  </footer>
+</body>
+</html>

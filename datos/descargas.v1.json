@@ -1,0 +1,27 @@
+{
+  "actualizado": null,
+  "apps": [
+    {
+      "id": "android",
+      "plataforma": "Android",
+      "nombre": "ALIA para Android (APK)",
+      "requisitos": "Android 8.0 o más reciente.",
+      "version": null,
+      "archivo": null,
+      "url": null,
+      "tamanoBytes": null,
+      "sha256": null
+    },
+    {
+      "id": "windows",
+      "plataforma": "Windows",
+      "nombre": "ALIA para Windows (.exe)",
+      "requisitos": "Windows 10 o más reciente, de 64 bits.",
+      "version": null,
+      "archivo": null,
+      "url": null,
+      "tamanoBytes": null,
+      "sha256": null
+    }
+  ]
+}
