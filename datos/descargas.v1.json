@@ -4,7 +4,7 @@
     {
       "id": "android",
       "plataforma": "Android",
-      "nombre": "App CECAPI para Android (APK)",
+      "nombre": "ALIA para Android (APK)",
       "requisitos": "Android 8.0 o más reciente.",
       "version": null,
       "archivo": null,
@@ -15,8 +15,8 @@
     {
       "id": "windows",
       "plataforma": "Windows",
-      "nombre": "App CECAPI para Windows (.exe)",
-      "requisitos": "Por definir tras la prueba técnica.",
+      "nombre": "ALIA para Windows (.exe)",
+      "requisitos": "Windows 10 o más reciente, de 64 bits.",
       "version": null,
       "archivo": null,
       "url": null,
