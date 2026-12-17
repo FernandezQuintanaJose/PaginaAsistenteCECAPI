@@ -1,7 +1,7 @@
 {
   "_nota": "Fuente única del texto de las políticas de ALIA (página, app de Android y app de Windows). Un párrafo es un texto común o un objeto con el texto de cada plataforma; si falta una plataforma, ese párrafo no sale ahí. Al cambiar el texto, subir version: quien ya aceptó tendrá que aceptar de nuevo. Después correr: node politicas/generar.mjs",
-  "version": "2026-11-30-final",
-  "actualizacion": "2026-11-30",
+  "version": "2026-12-17",
+  "actualizacion": "2026-12-17",
   "partes": [
     {
       "titulo": "Qué es el asistente",
@@ -49,9 +49,7 @@
           "windows": "La fecha en que aceptas estas políticas y la versión que aceptaste, en tu computadora y en tu cuenta."
         },
         "Cuántas preguntas haces al día, para repartir el uso entre todas las personas.",
-        {
-          "windows": "La dirección IP de tu conexión, para limitar cuántas peticiones se hacen por minuto."
-        },
+        "La dirección IP de tu conexión, para limitar cuántas peticiones se hacen por minuto.",
         "En la app para Android, si activas el servicio de accesibilidad de ALIA, la app puede leer el contenido de la pantalla y tomar una captura temporal para leer su texto o describirla en voz alta. Esa captura se analiza en el teléfono, no se guarda y no se envía al servidor."
       ]
     },
@@ -89,11 +87,7 @@
           "windows": "Esta app para Windows no guarda tus preguntas ni las respuestas en tu computadora."
         },
         "Tu cuenta se conserva hasta que la elimines o nos lo pidas.",
-        {
-          "web": "Los datos de tus conversaciones se borran después de 90 días.",
-          "android": "Los datos de tus conversaciones se borran después de 90 días.",
-          "windows": "El servidor está configurado para no guardar el texto de las preguntas ni de las respuestas. Sí guarda datos de uso de tus conversaciones, como la fecha y el servicio de inteligencia artificial que contestó, y los borra después de 90 días."
-        },
+        "El servidor está configurado para no guardar el texto de las preguntas ni de las respuestas. Sí guarda datos de uso de tus conversaciones, como la fecha y el servicio de inteligencia artificial que contestó, y los borra después de 90 días.",
         {
           "web": "Desde el asistente puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos. Al cerrar sesión, esta página también borra la conversación de tu navegador.",
           "android": "Desde el asistente puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos.",
