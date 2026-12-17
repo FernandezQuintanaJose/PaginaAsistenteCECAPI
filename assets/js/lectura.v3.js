@@ -145,6 +145,10 @@
         // Un <li> que trae dentro su título y su párrafo se leería dos veces: se leen solo sus partes.
         return !b.querySelector(SELECTOR);
       });
+      // Fuera del contenido solo se leen los textos marcados con data-lectura (por ejemplo, la nota del pie).
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lectura]"), function (b) {
+        if (!principal.contains(b) && b.offsetParent !== null && b.innerText.trim()) bloques.push(b);
+      });
       leyendo = true;
       escuchar.setAttribute("aria-pressed", "true");
       escuchar.textContent = "Detener lectura";
