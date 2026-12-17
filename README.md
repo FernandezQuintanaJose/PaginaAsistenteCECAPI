@@ -9,7 +9,8 @@ La ficha del proyecto está en `docs/FICHA.md`, las reglas comunes en `docs/FICH
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Asistente: políticas por partes, cuenta y chat |
-| `politicas.html` | Políticas de uso y privacidad (borrador). Es la única fuente del texto: `index.html` lo lee de aquí |
+| `politicas/politicas.json` | Fuente única del texto de las políticas para la página y las dos apps (Android y Windows), con su `version`. Un párrafo puede tener texto distinto por plataforma. Después de cambiarlo: `node politicas/generar.mjs` (o `npm run politicas`), que copia el texto a `politicas.html` y, si están en carpetas hermanas, a `Politicas.kt` de EstadiasAppMobil y de WindowsCECAPI. `npm run politicas:revisar` solo avisa si alguna copia no coincide |
+| `politicas.html` | Políticas de uso y privacidad (borrador), generadas desde `politicas/politicas.json`. `index.html` lee el texto de aquí |
 | `descargas.html` | Descargas con versión, tamaño y SHA-256. Muestra lo que diga `datos/descargas.v1.json` y, si una app no tiene versión escrita ahí, consulta la última publicada en GitHub Releases (`descargas.v4.js`). Solo enlaces a GitHub Releases |
 | `404.html` | Usa `<base href="/">` (dominio propio `alia-invidentes.com`, ver `CNAME`) |
 | `assets/js/config.v3.js` | Servidor, rutas y reglas de cuenta. Público: sin llaves |
@@ -19,7 +20,7 @@ La ficha del proyecto está en `docs/FICHA.md`, las reglas comunes en `docs/FICH
 
 ## Cómo funciona
 
-- **Políticas:** se leen por partes (Repetir, Siguiente, Escuchar en voz alta). Para aceptar hay que llegar a la última parte y marcar la declaración de 18 años o más. "Rechazar" y "Después" dejan el asistente en pausa. La aceptación se guarda en el navegador con fecha y versión (`data-version` de `politicas.html`) y se manda al servidor al iniciar sesión. Cambiar `data-version` obliga a aceptar de nuevo.
+- **Políticas:** se leen por partes (Repetir, Siguiente, Escuchar en voz alta). Para aceptar hay que llegar a la última parte y marcar la declaración de 18 años o más. "Rechazar" y "Después" dejan el asistente en pausa. La aceptación se guarda en el navegador con fecha y versión (`version` de `politicas/politicas.json`, que sale como `data-version` en `politicas.html`) y se manda al servidor al iniciar sesión. Cambiar `data-version` obliga a aceptar de nuevo.
 - **Cuenta:** nombre de usuario o correo y contraseña. **No hay acceso con Google.** Crear cuenta pide usuario, correo, contraseña (mínimo 15 caracteres, configurable), repetirla y confirmar 18 años o más. El código que llega al correo se usa solo al registrarse y al recuperar la contraseña. El token vive solo en memoria: al recargar hay que iniciar sesión otra vez.
 - **Borrado:** con la sesión abierta hay "Borrar mis chats guardados" y "Eliminar mi cuenta" (pide la contraseña). Los dos piden confirmación. Cerrar sesión borra además la conversación del navegador.
 - **Chat:** manda `{ pregunta, contexto }` a `POST /preguntar` con las últimas 6 líneas. La respuesta se anuncia al lector de pantalla con una región `aria-live` educada y, si la persona lo pide, se lee con la voz del navegador. Enter envía; Mayúsculas + Enter hace salto de línea.

@@ -8,7 +8,9 @@
     "flujo": "node pruebas/flujo.mjs",
     "cuenta": "node pruebas/cuenta.mjs",
     "descargas": "node pruebas/descargas.mjs",
-    "hostil": "node pruebas/hostil.mjs"
+    "hostil": "node pruebas/hostil.mjs",
+    "politicas": "node politicas/generar.mjs",
+    "politicas:revisar": "node politicas/generar.mjs --revisar"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

@@ -1,0 +1,128 @@
+{
+  "_nota": "Fuente única del texto de las políticas de ALIA (página, app de Android y app de Windows). Un párrafo es un texto común o un objeto con el texto de cada plataforma; si falta una plataforma, ese párrafo no sale ahí. Al cambiar el texto, subir version: quien ya aceptó tendrá que aceptar de nuevo. Después correr: node politicas/generar.mjs",
+  "version": "2026-11-30-final",
+  "actualizacion": "2026-11-30",
+  "partes": [
+    {
+      "titulo": "Qué es el asistente",
+      "seccion": "terminos",
+      "parrafos": [
+        {
+          "web": "ALIA responde preguntas en español usando inteligencia artificial. Funciona en esta página, en la app para Android y en la app para Windows.",
+          "android": "ALIA responde preguntas en español usando inteligencia artificial. Funciona en la página web, en la app para Android y en la app de escritorio para Windows.",
+          "windows": "ALIA responde preguntas en español usando inteligencia artificial. Funciona en la página web, en la app para Android y en esta app para Windows."
+        },
+        {
+          "web": "Las apps se descargan solo desde esta página o desde GitHub: el archivo APK para Android y el archivo .exe para Windows. No están en Google Play ni en la Microsoft Store.",
+          "android": "Las apps se descargan solo desde la página del asistente o desde GitHub: el archivo APK para Android y el archivo .exe para Windows. No están en Google Play ni en la Microsoft Store.",
+          "windows": "Las apps se descargan solo desde la página del asistente o desde GitHub: el archivo APK para Android y el archivo .exe para Windows. No están en Google Play ni en la Microsoft Store."
+        },
+        "Es solo para personas de 18 años o más."
+      ]
+    },
+    {
+      "titulo": "Quién es responsable de tus datos",
+      "seccion": "privacidad",
+      "parrafos": [
+        "Responsable de ALIA: José Fernández Quintana. Domicilio para efectos de este aviso: Calle Jacarandá 1603, colonia Valle Florido, código postal 34226, Durango, Durango. Correo para solicitudes sobre tus datos: dragonsteam.3141@gmail.com."
+      ]
+    },
+    {
+      "titulo": "Tu cuenta",
+      "seccion": "terminos",
+      "parrafos": [
+        "Para usar el asistente creas una cuenta con un nombre de usuario, un correo electrónico y una contraseña. Después puedes entrar con tu correo o con tu nombre de usuario. No se usa el acceso con Google.",
+        "Al crear la cuenta confirmas que tienes 18 años o más.",
+        "Te enviamos un código al correo para confirmar tu registro y para recuperar tu contraseña. El código sirve solo para eso.",
+        "Tu contraseña se guarda cifrada, no tal como la escribes."
+      ]
+    },
+    {
+      "titulo": "Qué datos usamos",
+      "seccion": "privacidad",
+      "parrafos": [
+        "Tu nombre de usuario, tu correo y tu contraseña cifrada.",
+        "Las preguntas que escribes o dices y las respuestas que recibes.",
+        {
+          "web": "La fecha en que aceptas estas políticas y la versión que aceptaste.",
+          "android": "La fecha en que aceptas estas políticas y la versión que aceptaste.",
+          "windows": "La fecha en que aceptas estas políticas y la versión que aceptaste, en tu computadora y en tu cuenta."
+        },
+        "Cuántas preguntas haces al día, para repartir el uso entre todas las personas.",
+        {
+          "windows": "La dirección IP de tu conexión, para limitar cuántas peticiones se hacen por minuto."
+        },
+        "En la app para Android, si activas el servicio de accesibilidad de ALIA, la app puede leer el contenido de la pantalla y tomar una captura temporal para leer su texto o describirla en voz alta. Esa captura se analiza en el teléfono, no se guarda y no se envía al servidor."
+      ]
+    },
+    {
+      "titulo": "Datos de salud y datos personales en tus preguntas",
+      "seccion": "privacidad",
+      "parrafos": [
+        "No te pedimos datos de salud. No los escribas ni los dictes en tus preguntas, porque los datos sobre tu salud o una discapacidad se consideran sensibles.",
+        "El asistente bloquea las preguntas que traen correo, teléfono, número de tarjeta, CURP, RFC o contraseñas, y no las manda a la inteligencia artificial. No detecta nombres, domicilios ni datos de salud: si los escribes, sí se envían."
+      ]
+    },
+    {
+      "titulo": "Para qué los usamos",
+      "seccion": "privacidad",
+      "parrafos": [
+        "Para tu cuenta, para responder tus preguntas, para que cada persona tenga un límite diario justo de uso y para guardar constancia de que aceptaste estas políticas.",
+        "No usamos tus datos para publicidad y no los vendemos."
+      ]
+    },
+    {
+      "titulo": "Con quién se comparten",
+      "seccion": "privacidad",
+      "parrafos": [
+        "Para generar la respuesta, tu pregunta se envía a Groq, un servicio de inteligencia artificial que puede estar fuera de México.",
+        "El servidor del asistente funciona en Render y la base de datos en Neon. Estos servicios están fuera de México.",
+        "Para enviarte los códigos de registro y de recuperación se usa Resend, un servicio de envío de correo. Recibe tu dirección de correo y el mensaje con el código. También puede estar fuera de México.",
+        "En la app para Android, si activas la búsqueda en Wikipedia, que viene apagada, el texto de una frase que la app no entiende o de una pregunta sencilla se envía a Wikipedia o Wikidata."
+      ]
+    },
+    {
+      "titulo": "Cuánto tiempo guardamos los datos",
+      "seccion": "privacidad",
+      "parrafos": [
+        {
+          "windows": "Esta app para Windows no guarda tus preguntas ni las respuestas en tu computadora."
+        },
+        "Tu cuenta se conserva hasta que la elimines o nos lo pidas.",
+        {
+          "web": "Los datos de tus conversaciones se borran después de 90 días.",
+          "android": "Los datos de tus conversaciones se borran después de 90 días.",
+          "windows": "El servidor está configurado para no guardar el texto de las preguntas ni de las respuestas. Sí guarda datos de uso de tus conversaciones, como la fecha y el servicio de inteligencia artificial que contestó, y los borra después de 90 días."
+        },
+        {
+          "web": "Desde el asistente puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos. Al cerrar sesión, esta página también borra la conversación de tu navegador.",
+          "android": "Desde el asistente puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos.",
+          "windows": "En Ajustes puedes borrar tus chats guardados y eliminar tu cuenta con todos tus datos. La app no guarda tu contraseña ni tu sesión: al cerrarla tendrás que volver a entrar."
+        }
+      ]
+    },
+    {
+      "titulo": "Tus derechos",
+      "seccion": "privacidad",
+      "parrafos": [
+        "Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso. También puedes retirar tu consentimiento.",
+        "Para hacerlo, escribe a dragonsteam.3141@gmail.com."
+      ]
+    },
+    {
+      "titulo": "Límites del asistente",
+      "seccion": "terminos",
+      "parrafos": [
+        "Las respuestas las genera una inteligencia artificial y pueden tener errores. No sustituyen la opinión de un médico, un abogado u otro profesional.",
+        "En una emergencia, llama al 911."
+      ]
+    },
+    {
+      "titulo": "Cambios a estas políticas",
+      "seccion": "terminos",
+      "parrafos": [
+        "Si estas políticas cambian, te las volveremos a mostrar y tendrás que aceptarlas de nuevo para seguir usando el asistente."
+      ]
+    }
+  ]
+}
